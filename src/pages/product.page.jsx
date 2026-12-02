@@ -2,6 +2,8 @@ import { useEffect, useState } from "react"
 import { fetchApiCall } from "../services/fetch.api.service"
 import { Card } from "react-bootstrap"
 import { useParams } from "react-router-dom"
+import Single from "../components/Single"
+import Multiple from "../components/Multiple"
 
 
 export default function Product() {
@@ -28,48 +30,19 @@ export default function Product() {
                             {params['prod_id'] !== undefined ?
                                 (prod.map((val, key) => (
                                     <>
-                                        <div className="flex-grow-1 border p-3">
-                                            <img
-                                                src={val.image}
-                                                alt={val.title}
-                                                className="img-fluid"
-                                            />
-                                        </div>
-
-                                        <div className="flex-grow-1 border p-3">
-                                            <h2>{val.title}</h2>
-                                            <p>${val.price}</p>
-                                            <button className="btn btn-primary">
-                                                Add to Cart
-                                            </button>
-                                        </div>
-
-                                        {/* <div className="col-md-6">
-                                            <img
-                                                src={val.image}
-                                                alt={val.title}
-                                                className="img-fluid"
-                                            />
-                                        </div>
-
-                                        <div className="col-md-6">
-                                            <h2>{val.title}</h2>
-                                            <p>{val.description}</p>
-                                        </div> */}
-
+                                        {
+                                            <Single val={val}/>
+                                        }
 
                                     </>
                                 )))
                                 :
                                 (prod.map((val, key) => (
-                                    <Card style={{ width: '18rem' }}>
-                                        <Card.Img variant='top' src={val?.image} style={{ objectFit: "contain", height: "300px" }} />
-
-                                        <Card.Body>
-                                            <Card.Title> {val?.title} </Card.Title>
-                                            <Card.Text>  {val?.price}</Card.Text>
-                                        </Card.Body>
-                                    </Card>
+                                    <>
+                                     {
+                                        <Multiple val={val}/>
+                                     }
+                                     </>
                                 )
                                 ))
                             }
