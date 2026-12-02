@@ -11,9 +11,9 @@ export default function Product() {
     const params = useParams()
 
     useEffect(() => {
-        
+
         const endPointPathname = params['prod_id'] ? `products/${params['prod_id']}` : 'products'
-        
+
         fetchApiCall(endPointPathname)
             .then((response) => setProd(Array.isArray(response) ? response : [response]))
             .catch((error) => console.error(error))
@@ -21,7 +21,6 @@ export default function Product() {
 
     return (
         <>
-
             <div className="container">
                 <h1>Product Page</h1>
                 <div className={params['prod_id'] !== undefined ? 'd-flex' : 'd-flex gap-2 flex-wrap'}>
@@ -31,7 +30,7 @@ export default function Product() {
                                 (prod.map((val, key) => (
                                     <>
                                         {
-                                            <Single val={val}/>
+                                            <Single val={val} />
                                         }
 
                                     </>
@@ -39,10 +38,10 @@ export default function Product() {
                                 :
                                 (prod.map((val, key) => (
                                     <>
-                                     {
-                                        <Multiple val={val}/>
-                                     }
-                                     </>
+                                        {
+                                            <Multiple val={val} />
+                                        }
+                                    </>
                                 )
                                 ))
                             }
