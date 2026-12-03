@@ -1,24 +1,37 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Home from "./pages/Home.page";
-import Product from "./pages/product.page";
-import Customer from "./pages/Customer.page";
-
+import { BrowserRouter,Routes, Route,Navigate } from "react-router-dom"
+import Login from "./features/auth/Login.page"
+import Dashboard from "./features/Dashboard.page"
+import { loginStatus } from "./utils/helperFunctions"
 
 export default function Router(){
 
-    return(
-        <>
-         <div>
+    return (
+        <div>
             <BrowserRouter>
-              <Routes>
-                <Route index element={<Home/>}></Route>
-                <Route path='products' element={<Product/>}></Route>
-                <Route path='customers' element={<Customer/>}/>
-                <Route path='products/:prod_id' element={<Product/>}></Route>
-                <Route path='*' element={<h1>Page Not Found</h1>}></Route>
-              </Routes>
+                <Routes>
+                    <Route index element = {<Login />} />
+                    <Route path="login" element = {<Login />} />
+                    <Route path="dashboard" element={
+                        <ProtectionRoute>
+                            <Dashboard />
+                        </ProtectionRoute>
+                
+                    } />
+                   
+
+                </Routes>
             </BrowserRouter>
-         </div>
-        </>
+        </div>
     )
 }
+
+
+
+function ProtectionRoute({children}){
+
+    if(!loginStatus())
+        return <Navigate to={"/login"} replace/>
+
+    return children
+
+}   
