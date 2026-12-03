@@ -9,6 +9,7 @@ import BlogPage from './pages/Blog.page'
 import PageNotFound from "./pages/page.notfound"
 import HeaderLayout from "./layouts/HeaderLayout";
 import ButtonLayout from "./layouts/ButtonLayout";
+import HeaderNewLayout from "./layouts/HeaderNewLayout";
 
 
 
@@ -20,6 +21,7 @@ export default function Router() {
                 <BrowserRouter>
                     <HeaderLayout/>
                     <ButtonLayout/>
+                    <HeaderNewLayout/>
                     <Routes>
                         <Route index element={<HomePage />} />
                         <Route path='home' element={<HomePage />} />
