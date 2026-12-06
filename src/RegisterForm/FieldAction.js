@@ -35,8 +35,8 @@ export const validationSchema = Yup.object(
 
         address: Yup.string().required("Address Mandatory"),
         info: Yup.object({
-        city: Yup.string().required("City is required"),
-        zip: Yup.string().required("ZIP is required")
+          city: Yup.string().required("City is required"),
+          zip: Yup.string().required("ZIP is required")
          })
 
     }
