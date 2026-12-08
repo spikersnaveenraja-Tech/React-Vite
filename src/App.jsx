@@ -1,6 +1,7 @@
 import { Container } from "react-bootstrap"
 import Router from "./routes"
 import { MainContext } from "./context/gloabl.context"
+import MainContextProvider from "./context/MainContext.provider"
 
 
 export default function App() {
@@ -12,9 +13,12 @@ export default function App() {
 
     return (
         <Container>
-            <MainContext.Provider value={appSettings}>
+            {/* <MainContext.Provider value={appSettings}>
                   <Router />
-            </MainContext.Provider>
+            </MainContext.Provider> */}
+            <MainContextProvider>
+                  <Router />
+            </MainContextProvider>
            
         </Container>
     )

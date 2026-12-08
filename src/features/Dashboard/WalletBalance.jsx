@@ -7,6 +7,13 @@ export default function WalletBalance() {
 
       const {dashboardData:{profile: { name, username }}}= useContext(DashboardContext)
 
+    const context =  useContext(DashboardContext)
+
+    if(!context)
+        throw new Error("Context is not avaialbel")
+
+    console.log("context===>",context)
+
 
     return (
         <>
